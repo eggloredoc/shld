@@ -3,8 +3,8 @@ export const siteConfig = {
   englishName: 'HUIXIAOZHU',
   tagline: '记录灵感，也收藏好东西。',
   description: '一个关于设计、技术与日常灵感的混合站：写文章，整理资源，收藏颜色与片段。',
-  // 当前线上地址：https://huixiaiozhu.com
-  url: 'https://huixiaiozhu.com',
+  // 当前线上地址：https://www.huixiaiozhu.com
+  url: 'https://www.huixiaiozhu.com',
   email: 'hello@example.com',
   nav: [
     { label: '首页', href: '/' },

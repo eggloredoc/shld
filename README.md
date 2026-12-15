@@ -71,7 +71,7 @@ src/
 
 ## 部署到腾讯云轻量服务器
 
-**当前线上地址：<https://huixiaiozhu.com/>**（`www.huixiaiozhu.com` 会 301 跳转到裸域名）
+**当前线上地址：<https://www.huixiaiozhu.com/>**（`http://huixiaiozhu.com/`、`http://www.huixiaiozhu.com/` 和 `https://huixiaiozhu.com/` 都会 301 到 www）
 
 站点运行在腾讯云香港轻量应用服务器（Debian 13）上，由 Nginx 1.26 提供静态文件，Certbot 负责 Let's Encrypt 证书申请和自动续期。域名使用腾讯云 DNS，`@` 和 `www` 的 A 记录指向服务器 IP。
 
