@@ -69,45 +69,34 @@ src/
 
 > 当前简介、邮箱和文章/资源都是样例，用来展示版式；上线前建议换成自己的内容。
 
-## 部署到 Cloudflare
+## 部署到腾讯云轻量服务器
 
-**当前线上地址：<https://shld-blog.pages.dev/>**
+**当前线上地址：<https://huixiaiozhu.com/>**（`www.huixiaiozhu.com` 会 301 跳转到裸域名）
 
-Cloudflare 现在的新项目 Git 流程默认创建 **Workers**，但 `workers.dev` 域名在国内会被 DNS 污染，无法直接访问。实际发布使用的是 **Cloudflare Pages 项目 `shld-blog`**，域名是 `*.pages.dev`（实测当前网络可访问）。仓库里的 `wrangler.jsonc` 保留给 Workers Static Assets 使用，但请以 Pages 地址为准。
+站点运行在腾讯云香港轻量应用服务器（Debian 13）上，由 Nginx 1.26 提供静态文件，Certbot 负责 Let's Encrypt 证书申请和自动续期。域名使用腾讯云 DNS，`@` 和 `www` 的 A 记录指向服务器 IP。
 
-### 更新线上（当前方式）
+- 站点目录：`/var/www/huixiaiozhu`
+- Nginx 配置：服务器上的 `/etc/nginx/sites-available/huixiaiozhu`，仓库副本在 `deploy/nginx/huixiaiozhu.conf`
+- 证书目录：`/etc/letsencrypt/live/huixiaiozhu.com/`
+- 自动续期：由 `certbot.timer` 负责，可用 `certbot renew --dry-run` 检查
 
-当前 Pages 项目是通过本地上传部署的：
+### 更新线上
 
-```bash
-npx wrangler login   # 首次需要登录 Cloudflare
+站点是纯静态输出，本地构建后上传 `dist/` 即可：
+
+```powershell
 npm run build
-npm run deploy       # wrangler pages deploy dist --project-name=shld-blog
+tar -czf dist-deploy.tar.gz -C dist .
+scp -i <SSH私钥路径> dist-deploy.tar.gz root@<服务器IP>:/tmp/dist-deploy.tar.gz
+ssh -i <SSH私钥路径> root@<服务器IP> "rm -rf /var/www/huixiaiozhu/*; tar -xzf /tmp/dist-deploy.tar.gz -C /var/www/huixiaiozhu"
 ```
 
-### 想实现 push 自动部署
+### 历史托管
 
-当前的 `shld-blog` 是本地直接上传（Direct Upload）创建的 Pages 项目，Cloudflare 不支持再把它改成 Git 自动构建项目。如果希望以后 push 后自动更新 Pages：
-
-1. 在 Cloudflare Dashboard → **Workers & Pages** → **Create application**，走 **Pages → Connect to Git / 页面底部 Continue to Pages** 的 Git 流程；
-2. 选择这个 GitHub 仓库（可以建一个新项目名，例如 `shld-git`）；
-3. Build command 填 `npm run build`，Build output directory 填 `dist`，Node 版本用仓库里的 `.node-version`（24）；
-4. 部署后，push 到 `main` 就会自动重新部署这个新 Pages 项目。也可以改用 GitHub Actions + Wrangler 部署当前项目。
-
-Dashboard 里已创建的 Worker 项目（`shld`，`shld.aoliao9599.workers.dev`）在国内不可访问，可以保留也可以删除。
-
-## 关于 Cloudflare Pages 和 GitHub Pages
-
-两种托管都能用同一份 `dist/`。当前网络实测：
-
-- **Cloudflare Pages**：`*.pages.dev` 可以正常访问，作为当前主方案；
-- **GitHub Pages**：`*.github.io` 也能连通，可以作为备用镜像；
-- **Cloudflare Workers**：`*.workers.dev` 被污染打不开，不建议用于国内访问。
-
-如果之后想验证哪边更快，可以把同一份构建结果再部署一份到 GitHub Pages，对比两个域名的打开速度。
+Cloudflare Pages 项目 `shld-blog` 和 Worker 项目 `shld` 仅作为历史备份保留，不再是主站；对应脚本是 `npm run deploy:pages` 和 `npm run deploy:worker`。`*.workers.dev` 在国内不可访问，不建议作为主站。
 
 ## 说明
 
-- 这是一个纯静态站点，没有数据库、没有后端脚本，也没有要维护的云服务器。
+- 这是一个纯静态站点，没有数据库和后端脚本，部署在腾讯云香港轻量主机上。
 - 目前导航的“资源库”里有 12 个示例资源，“色彩”里是 12 组示例渐变；都可以按自己的收藏替换。
 - 页头深色模式开关、移动端菜单、文章/资源筛选、渐变 CSS 复制都由少量页面内脚本完成。

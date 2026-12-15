@@ -7,3 +7,4 @@ dist
 preview-*.png
 .wrangler
 .dev.vars
+dist-deploy.tar.gz
