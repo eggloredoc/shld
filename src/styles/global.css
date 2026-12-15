@@ -745,19 +745,12 @@ p {
   transform: scale(1.25);
 }
 
-.entry-card__num {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-}
-
 .entry-card__icon {
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
-  margin: 17px 0 15px;
+  margin: 0 0 15px;
   border-radius: 14px;
   color: var(--accent);
   background: var(--accent-soft);

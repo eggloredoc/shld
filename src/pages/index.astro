@@ -16,10 +16,10 @@ const resourcePicks = resources.slice(0, 6);
 const timelinePreview = timelineEntries.slice(0, 4);
 
 const entryCards = [
-  { number: '01', title: '文章', description: '长一点的想法、笔记和复盘。', href: '/blog/', icon: 'book' },
-  { number: '02', title: '资源库', description: '设计、字体、配色和工具合集。', href: '/library/', icon: 'layers' },
-  { number: '03', title: '色彩', description: '一组可以直接拿去用的渐变。', href: '/colors/', icon: 'palette' },
-  { number: '04', title: '记录线', description: '站点和灵感生长的细小脚印。', href: '/timeline/', icon: 'clock' },
+  { title: '文章', description: '长一点的想法、笔记和复盘。', href: '/blog/', icon: 'book' },
+  { title: '资源库', description: '设计、字体、配色和工具合集。', href: '/library/', icon: 'layers' },
+  { title: '色彩', description: '一组可以直接拿去用的渐变。', href: '/colors/', icon: 'palette' },
+  { title: '记录线', description: '站点和灵感生长的细小脚印。', href: '/timeline/', icon: 'clock' },
 ];
 ---
 <BaseLayout>
@@ -78,7 +78,6 @@ const entryCards = [
         {
           entryCards.map((card) => (
             <a class="entry-card" href={card.href}>
-              <span class="entry-card__num">{card.number}</span>
               <span class="entry-card__icon"><Icon name={card.icon} size={21} /></span>
               <h2 class="entry-card__title">{card.title}</h2>
               <p class="entry-card__desc">{card.description}</p>
