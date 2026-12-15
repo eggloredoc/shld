@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+const pageTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} · ${siteConfig.tagline}`;
+const siteURL = Astro.site ?? new URL(siteConfig.url);
+const canonical = new URL(Astro.url.pathname, siteURL).toString();
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} RSS`} href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {}
+      })();
+    </script>
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        function applyTheme(theme) {
+          root.dataset.theme = theme;
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+            button.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+            button.setAttribute('title', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+          });
+        }
+
+        applyTheme(root.dataset.theme || 'light');
+
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem('theme', next);
+            } catch (error) {}
+            applyTheme(next);
+          });
+        });
+
+        var header = document.querySelector('[data-site-header]');
+        var menuButton = document.querySelector('[data-menu-toggle]');
+        if (header && menuButton) {
+          menuButton.addEventListener('click', function () {
+            var open = header.getAttribute('data-menu-open') === 'true';
+            header.setAttribute('data-menu-open', String(!open));
+            menuButton.setAttribute('aria-expanded', String(!open));
+          });
+          document.addEventListener('click', function (event) {
+            if (header.getAttribute('data-menu-open') === 'true' && !header.contains(event.target)) {
+              header.setAttribute('data-menu-open', 'false');
+              menuButton.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

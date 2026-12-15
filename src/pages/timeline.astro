@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { timelineEntries } from '../data/timeline';
+---
+<BaseLayout title="记录线" description="站点、灵感和日常项目的生长时间线。">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Timeline</p>
+      <h1 class="page-title">记录线</h1>
+      <p class="page-lede">不追求每天更新，但希望每个值得留下的节点都在这里。站点改版、灵感出现、某个想法被认真对待，都可以是一条记录。</p>
+    </div>
+  </section>
+
+  <section class="section--flush-top" style="padding-bottom: 72px;">
+    <div class="container" style="max-width: 820px;">
+      <ol class="timeline">
+        {
+          timelineEntries.map((entry) => (
+            <li class="timeline-item">
+              <time class="timeline-date" datetime={entry.date}>{entry.date.replaceAll('-', '.')}</time>
+              <div class="timeline-content">
+                <h2>{entry.title}</h2>
+                <p>{entry.description}</p>
+                <span class="tag">{entry.tag}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

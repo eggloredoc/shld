@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = formatDate(post.data.pubDate);
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="post-page">
+    <a class="post-back" href="/blog/"><Icon name="arrow-right" size={15} /> 返回文章列表</a>
+
+    <header class="post-head">
+      <p class="eyebrow">Journal entry</p>
+      <h1 class="post-title">{post.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{date}</time>
+        {post.data.updatedDate && <span>更新于 {formatDate(post.data.updatedDate)}</span>}
+        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+      <p class="post-description">{post.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-end">
+      <p>谢谢你读到这里。觉得有用的话，可以把这篇文章分享给同样在做东西的人。</p>
+      <a class="section-link" href="/blog/">继续看其他文章 <Icon name="arrow-right" size={16} /></a>
+    </footer>
+  </article>
+</BaseLayout>

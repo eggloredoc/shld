@@ -1,0 +1,52 @@
+---
+import { siteConfig } from '../config';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label={`${siteConfig.name} 首页`}>
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-copy">
+          <strong>{siteConfig.name}</strong>
+          <small>{siteConfig.englishName}</small>
+        </span>
+      </a>
+      <p>{siteConfig.tagline}</p>
+      <p class="footer-note">文章、资源和灵感，都放在一个慢慢生长的地方。</p>
+    </div>
+
+    <div class="footer-col">
+      <h2>浏览</h2>
+      <ul>
+        {siteConfig.nav.slice(1).map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>更多</h2>
+      <ul>
+        <li><a href="/rss.xml">RSS 订阅</a></li>
+        <li><a href="/blog/">全部文章</a></li>
+        <li><a href="/library/">资源库</a></li>
+        <li><a href="/about/">关于本站</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2>联系</h2>
+      <ul>
+        <li><a href={`mailto:${siteConfig.email}`}><Icon name="mail" size={15} /> {siteConfig.email}</a></li>
+        <li class="footer-muted">这里先放占位联系方式，之后可以换成你的。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} {siteConfig.name}. All rights reserved.</p>
+    <p>Built with Astro · Designed for the slow web.</p>
+  </div>
+</footer>

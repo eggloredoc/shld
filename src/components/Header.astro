@@ -1,0 +1,62 @@
+---
+import { siteConfig } from '../config';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(href);
+};
+---
+<header class="site-header" data-site-header data-menu-open="false">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${siteConfig.name} 首页`}>
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>{siteConfig.name}</strong>
+        <small>{siteConfig.englishName}</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="site-nav" aria-label="主导航">
+      {
+        siteConfig.nav.map((item) => (
+          <a
+            class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button" href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅">
+        <Icon name="rss" size={18} />
+      </a>
+      <button
+        class="icon-button theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="切换深浅模式"
+        title="切换深浅模式"
+      >
+        <span class="theme-icon theme-icon--sun"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon theme-icon--moon"><Icon name="moon" size={18} /></span>
+      </button>
+      <button
+        class="icon-button menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="打开导航菜单"
+      >
+        <span class="menu-icon menu-icon--open"><Icon name="menu" size={18} /></span>
+        <span class="menu-icon menu-icon--close"><Icon name="close" size={18} /></span>
+      </button>
+    </div>
+  </div>
+</header>

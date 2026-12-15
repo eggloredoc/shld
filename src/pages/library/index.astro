@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ResourceCard from '../../components/ResourceCard.astro';
+import { resourceCategories, resources } from '../../data/resources';
+---
+<BaseLayout title="资源库" description="设计、字体、配色、工具和阅读资源，按自己的使用习惯整理。">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Library</p>
+      <h1 class="page-title">资源库</h1>
+      <p class="page-lede">把常用、喜欢、值得反复看的工具和网站收在一起。每个条目都写一句自己的说明，方便下次快速找到。</p>
+    </div>
+  </section>
+
+  <section class="section--flush-top" style="padding-bottom: 72px;">
+    <div class="container">
+      <div class="filter-bar" data-library-filter-bar>
+        <div class="chip-group">
+          {
+            resourceCategories.map((category, index) => (
+              <button class:list={['chip', { 'is-active': index === 0 }]} type="button" data-filter={category}>
+                {category}
+              </button>
+            ))
+          }
+        </div>
+        <label class="search-field">
+          <Icon name="search" size={16} />
+          <input type="search" placeholder="搜索资源…" aria-label="搜索资源" data-resource-search />
+        </label>
+      </div>
+
+      <div class="resource-grid" data-resource-board>
+        {resources.map((item) => <ResourceCard item={item} />)}
+      </div>
+      <p class="empty-state" data-resource-empty>这个筛选下暂时没有资源。</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var bar = document.querySelector('[data-library-filter-bar]');
+      if (!bar) return;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-resource]'));
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+      var search = bar.querySelector('[data-resource-search]');
+      var empty = document.querySelector('[data-resource-empty]');
+      var active = '全部';
+
+      function apply() {
+        var term = (search && search.value ? search.value : '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var category = card.getAttribute('data-category') || '';
+          var haystack = (card.getAttribute('data-search') || '').toLowerCase();
+          var show = (active === '全部' || category === active) && (!term || haystack.indexOf(term) !== -1);
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle('is-visible', visible === 0);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          active = button.getAttribute('data-filter') || '全部';
+          buttons.forEach(function (item) { item.classList.toggle('is-active', item === button); });
+          apply();
+        });
+      });
+      if (search) search.addEventListener('input', apply);
+    })();
+  </script>
+</BaseLayout>

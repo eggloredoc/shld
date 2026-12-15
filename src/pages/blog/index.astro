@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+const tags = Array.from(new Set(posts.flatMap((post) => post.data.tags)));
+---
+<BaseLayout title="文章" description="记录设计、技术、整理方法与日常灵感的长短文章。">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Journal</p>
+      <h1 class="page-title">文章与笔记</h1>
+      <p class="page-lede">长一点的想法、做东西时踩过的坑，以及那些值得写下来的小发现。按标签筛选，或者直接搜索。</p>
+    </div>
+  </section>
+
+  <section class="section--flush-top" style="padding-bottom: 72px;">
+    <div class="container">
+      <div class="filter-bar" data-post-filter-bar>
+        <div class="chip-group">
+          <button class="chip is-active" type="button" data-filter="all">全部</button>
+          {tags.map((tag) => <button class="chip" type="button" data-filter={tag}>{tag}</button>)}
+        </div>
+        <label class="search-field">
+          <Icon name="search" size={16} />
+          <input type="search" placeholder="搜索文章…" aria-label="搜索文章" data-post-search />
+        </label>
+      </div>
+
+      <div class="card-grid" data-post-board>
+        {posts.map((post, index) => <PostCard post={post} index={index} />)}
+      </div>
+      <p class="empty-state" data-empty-state>没有找到匹配的文章，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var bar = document.querySelector('[data-post-filter-bar]');
+      if (!bar) return;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-post-card]'));
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+      var search = bar.querySelector('[data-post-search]');
+      var empty = document.querySelector('[data-empty-state]');
+      var active = 'all';
+
+      function apply() {
+        var term = (search && search.value ? search.value : '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cardTags = (card.getAttribute('data-tags') || '').split(',');
+          var matchesTag = active === 'all' || cardTags.indexOf(active) !== -1;
+          var haystack = (card.getAttribute('data-search') || '').toLowerCase();
+          var matchesTerm = !term || haystack.indexOf(term) !== -1;
+          var show = matchesTag && matchesTerm;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle('is-visible', visible === 0);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          active = button.getAttribute('data-filter') || 'all';
+          buttons.forEach(function (item) { item.classList.toggle('is-active', item === button); });
+          apply();
+        });
+      });
+      if (search) search.addEventListener('input', apply);
+    })();
+  </script>
+</BaseLayout>

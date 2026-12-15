@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../config';
+import { resources } from '../data/resources';
+import { timelineEntries } from '../data/timeline';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+const latestPosts = posts.slice(0, 3);
+const resourcePicks = resources.slice(0, 6);
+const timelinePreview = timelineEntries.slice(0, 4);
+
+const entryCards = [
+  { number: '01', title: '文章', description: '长一点的想法、笔记和复盘。', href: '/blog/', icon: 'book' },
+  { number: '02', title: '资源库', description: '设计、字体、配色和工具合集。', href: '/library/', icon: 'layers' },
+  { number: '03', title: '色彩', description: '一组可以直接拿去用的渐变。', href: '/colors/', icon: 'palette' },
+  { number: '04', title: '记录线', description: '站点和灵感生长的细小脚印。', href: '/timeline/', icon: 'clock' },
+];
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Notebook · Library · Little finds</p>
+        <h1 class="hero-title">
+          记录灵感，<br />
+          也收藏<em>好东西</em>
+        </h1>
+        <p class="hero-lede">{siteConfig.description}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/blog/">阅读文章 <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-ghost" href="/library/">逛逛资源库 <Icon name="sparkles" size={16} /></a>
+        </div>
+        <div class="hero-meta">
+          <span>设计 / 技术 / 日常</span>
+          <span>持续整理中</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art__grid"></div>
+        <div class="hero-art__stamp">OPEN<br />STUDIO<br />2026</div>
+        <div class="hero-art__orb"></div>
+
+        <div class="float-card float-card--palette">
+          <div class="swatches">
+            <span style="background: #ff8a5b;"></span>
+            <span style="background: #ffd66b;"></span>
+            <span style="background: #2f6bff;"></span>
+            <span style="background: #11a38e;"></span>
+          </div>
+          <strong>今日色板</strong>
+          <small>暖橘、奶油黄、湖水蓝，再加一点薄荷。</small>
+        </div>
+
+        <div class="float-card float-card--type">
+          <div class="aa">Aa</div>
+          <strong>字体与节奏</strong>
+          <small>标题 / 正文 / 留白</small>
+        </div>
+
+        <div class="float-card float-card--note">
+          <strong>正在收集</strong>
+          <div class="note-line"><span>文章</span><b>{posts.length}</b></div>
+          <div class="note-line"><span>资源</span><b>{resources.length}</b></div>
+          <div class="note-line"><span>渐变</span><b>12</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="entry-grid">
+        {
+          entryCards.map((card) => (
+            <a class="entry-card" href={card.href}>
+              <span class="entry-card__num">{card.number}</span>
+              <span class="entry-card__icon"><Icon name={card.icon} size={21} /></span>
+              <h2 class="entry-card__title">{card.title}</h2>
+              <p class="entry-card__desc">{card.description}</p>
+              <span class="entry-card__arrow"><Icon name="arrow-up-right" size={18} /></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Journal</p>
+          <h2 class="section-title">最近写的</h2>
+        </div>
+        <a class="section-link" href="/blog/">全部文章 <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="card-grid">
+        {latestPosts.map((post, index) => <PostCard post={post} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Library</p>
+          <h2 class="section-title">资源库精选</h2>
+        </div>
+        <a class="section-link" href="/library/">查看全部 <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="resource-grid">
+        {resourcePicks.map((item) => <ResourceCard item={item} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Timeline</p>
+          <h2 class="section-title">记录线</h2>
+        </div>
+        <a class="section-link" href="/timeline/">查看时间轴 <Icon name="clock" size={16} /></a>
+      </div>
+      <ol class="timeline-list timeline-list--card">
+        {
+          timelinePreview.map((entry) => (
+            <li class="timeline-row">
+              <time class="timeline-row__date" datetime={entry.date}>{entry.date.replaceAll('-', '.')}</time>
+              <div>
+                <span class="timeline-row__title"><span class="timeline-row__dot"></span>{entry.title}</span>
+                <p class="timeline-row__desc">{entry.description}</p>
+              </div>
+              <span class="tag">{entry.tag}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

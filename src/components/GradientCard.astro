@@ -1,0 +1,35 @@
+---
+import type { Gradient } from '../data/gradients';
+import Icon from './Icon.astro';
+
+interface Props {
+  gradient: Gradient;
+}
+
+const { gradient } = Astro.props;
+const css = `linear-gradient(135deg, ${gradient.from}, ${gradient.to})`;
+---
+<article class="gradient-card">
+  <div class="gradient-card__swatch" style={`background: ${css};`}>
+    <span>#</span>
+  </div>
+  <div class="gradient-card__body">
+    <div>
+      <h3>{gradient.name}</h3>
+      <p>{gradient.note}</p>
+    </div>
+    <button
+      class="copy-button"
+      type="button"
+      data-copy={`linear-gradient(135deg, ${gradient.from}, ${gradient.to})`}
+      aria-label={`复制 ${gradient.name} 的渐变 CSS`}
+    >
+      <Icon name="copy" size={15} />
+      <span>复制</span>
+    </button>
+  </div>
+  <div class="gradient-card__codes">
+    <span>{gradient.from}</span>
+    <span>{gradient.to}</span>
+  </div>
+</article>

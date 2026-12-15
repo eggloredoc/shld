@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../utils/format';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  index?: number;
+}
+
+const { post, index = 0 } = Astro.props;
+const date = formatDate(post.data.pubDate);
+---
+<article
+  class="post-card"
+  data-post-card
+  data-tags={post.data.tags.join(',')}
+  data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
+>
+  <a class="post-card__link" href={`/blog/${post.id}/`}>
+    <div class="post-card__art" style={`--accent: ${post.data.accent};`}>
+      <span class="post-card__art-label">{post.data.tags[0] ?? '笔记'}</span>
+      <span class="post-card__art-number">{String(index + 1).padStart(2, '0')}</span>
+      <span class="post-card__art-mark" aria-hidden="true">✳</span>
+    </div>
+    <div class="post-card__body">
+      <div class="post-card__meta">
+        <time datetime={post.data.pubDate.toISOString()}>{date}</time>
+        <span>{post.data.tags.slice(0, 2).join(' / ')}</span>
+      </div>
+      <h3>{post.data.title}</h3>
+      <p>{post.data.description}</p>
+      <span class="post-card__more">阅读全文 <Icon name="arrow-right" size={15} /></span>
+    </div>
+  </a>
+</article>

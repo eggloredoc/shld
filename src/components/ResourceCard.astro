@@ -1,0 +1,35 @@
+---
+import type { Resource } from '../data/resources';
+import Icon from './Icon.astro';
+
+interface Props {
+  item: Resource;
+}
+
+const { item } = Astro.props;
+---
+<article
+  class="resource-card"
+  data-resource
+  data-category={item.category}
+  data-search={`${item.title} ${item.description} ${item.category}`.toLowerCase()}
+>
+  <div class="resource-card__top">
+    <span class="resource-card__icon" style={`--accent: ${item.accent};`}>
+      <Icon name={item.icon} size={22} />
+    </span>
+    <span class="resource-card__category">{item.category}</span>
+  </div>
+  <h3>
+    <a href={item.url} target="_blank" rel="noopener noreferrer">
+      {item.title}
+    </a>
+  </h3>
+  <p>{item.description}</p>
+  <div class="resource-card__foot">
+    <span>{item.badge ?? '推荐'}</span>
+    <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${item.title}`}>
+      打开 <Icon name="external" size={14} />
+    </a>
+  </div>
+</article>

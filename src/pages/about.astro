@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { gradients } from '../data/gradients';
+import { resources } from '../data/resources';
+import { siteConfig } from '../config';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+---
+<BaseLayout title="关于" description="关于拾光集：一个记录文章、资源和灵感的个人混合站。">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1 class="page-title">关于这个站</h1>
+      <p class="page-lede">一个留给自己的数字角落：写点文章，收些资源，把颜色和想法放在顺手的位置。</p>
+    </div>
+  </section>
+
+  <section class="section--flush-top" style="padding-bottom: 72px;">
+    <div class="container">
+      <div class="about-grid">
+        <div style="display: grid; gap: 20px;">
+          <article class="about-card">
+            <p class="eyebrow">Hello</p>
+            <h2>你好，这里是{siteConfig.name}。</h2>
+            <p>这里不是垂直领域的专业博客，更像一张摊开的工作台：有认真写下的长文，也有随手记的短句；有工具和灵感链接，也有还没成形的念头。</p>
+            <p>做这个站的原因很简单——希望有一个地方，能把自己的输出和收藏按自己的方式摆好，而不是散落在各种收藏夹和对话框里。</p>
+            <div class="site-stats">
+              <div><strong>{posts.length}</strong><span>篇文章</span></div>
+              <div><strong>{resources.length}</strong><span>个资源</span></div>
+              <div><strong>{gradients.length}</strong><span>组渐变</span></div>
+            </div>
+          </article>
+
+          <article class="about-card">
+            <h2>这个站会持续更新什么</h2>
+            <ul class="about-list">
+              <li>设计、排版和做东西时的小笔记。</li>
+              <li>整理过的工具、字体、配色与阅读资源。</li>
+              <li>偶尔出现的日常片段和灵感草稿。</li>
+              <li>站点本身的变化，都记在记录线里。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div style="display: grid; gap: 20px;">
+          <article class="about-card about-card--accent">
+            <p class="eyebrow">About this site</p>
+            <h2>慢一点，但更清楚。</h2>
+            <p>这个站用 Astro 生成，是一份纯静态网站：没有数据库，也没有需要维护的服务器。文章、资源和色彩数据都在代码仓库里，改起来直接，部署也简单。</p>
+            <p>视觉上参考了设计资源站的布局方式，但品牌、配色、组件和插画都是重新做的。</p>
+          </article>
+
+          <article class="about-card">
+            <h2>联系与下一步</h2>
+            <ul class="about-list">
+              <li>邮箱：<a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+              <li>把占位站名、简介和联系邮箱换成你自己的。</li>
+              <li>继续往文章和资源库里添内容，比换主题更重要。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
