@@ -1,4 +1,4 @@
-# 绘小筑 · HUIXIAOZHU
+# 插画纪 · CHAHUAJI
 
 一个用 Astro 搭建的个人混合站：**文章 + 图库 + 资源库 + 色彩库 + 记录线**。
 
@@ -27,7 +27,7 @@ npm run build
 
 ```text
 src/
-├─ config.ts                 站点名、简介、导航、占位邮箱
+├─ config.ts                 站点名、简介、导航、联系邮箱
 ├─ content.config.ts         Markdown 文章集合与 frontmatter 校验
 ├─ content/posts/            文章（Markdown）
 ├─ data/
@@ -67,7 +67,7 @@ src/
 - **更换 Logo**：替换 `public/logo.svg`（页头、页脚）和 `public/favicon.svg`（浏览器标签页图标）。
 - **换品牌名**：改 `src/config.ts` 里的 `name` / `englishName` / `tagline`，以及首页 `hero-title` 的文案。
 
-> 当前简介、邮箱和文章/资源都是样例，用来展示版式；上线前建议换成自己的内容。
+> 文章、资源和色彩数据仍可作为自己的收藏继续补充。
 
 ## 部署到腾讯云轻量服务器
 

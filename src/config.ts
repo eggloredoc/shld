@@ -1,11 +1,11 @@
 export const siteConfig = {
-  name: '绘小筑',
-  englishName: 'HUIXIAOZHU',
+  name: '插画纪',
+  englishName: 'CHAHUAJI',
   tagline: '记录灵感，也收藏好东西。',
-  description: '一个关于设计、技术与日常灵感的混合站：写文章，整理资源，收藏颜色与片段。',
+  description: '写一点画画的笔记，收一些喜欢的颜色和资源，把日常里轻轻闪过的灵感留下来。',
   // 当前线上地址：https://www.chahuaji.com
   url: 'https://www.chahuaji.com',
-  email: 'hello@example.com',
+  email: 'chj@chahuaji.com',
   nav: [
     { label: '首页', href: '/' },
     { label: '文章', href: '/blog/' },

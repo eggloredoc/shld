@@ -8,7 +8,7 @@ export type TimelineEntry = {
 export const timelineEntries: TimelineEntry[] = [
   {
     date: '2026-12-15',
-    title: '绘小筑第一版上线',
+    title: '插画纪第一版上线',
     description: '首页、文章、资源库、色彩库和记录线的基础布局完成，先把框架搭起来，再慢慢填内容。',
     tag: '站点',
   },
