@@ -99,7 +99,7 @@ const entryCards = [
         <a class="section-link" href="/blog/">全部文章 <Icon name="arrow-right" size={16} /></a>
       </div>
       <div class="card-grid">
-        {latestPosts.map((post, index) => <PostCard post={post} index={index} />)}
+        {latestPosts.map((post) => <PostCard post={post} />)}
       </div>
     </div>
   </section>

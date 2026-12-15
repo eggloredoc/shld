@@ -5,11 +5,17 @@ import Icon from './Icon.astro';
 
 interface Props {
   post: CollectionEntry<'posts'>;
-  index?: number;
 }
 
-const { post, index = 0 } = Astro.props;
+const { post } = Astro.props;
 const date = formatDate(post.data.pubDate);
+const iconPool = ['sparkles', 'pen', 'book', 'compass', 'palette', 'layers', 'clock', 'cloud', 'type', 'rocket'];
+let iconHash = 2166136261;
+for (const char of post.id) {
+  iconHash ^= char.charCodeAt(0);
+  iconHash = Math.imul(iconHash, 16777619) >>> 0;
+}
+const artIcon = iconPool[iconHash % iconPool.length];
 ---
 <article
   class="post-card"
@@ -20,7 +26,7 @@ const date = formatDate(post.data.pubDate);
   <a class="post-card__link" href={`/blog/${post.id}/`}>
     <div class="post-card__art" style={`--accent: ${post.data.accent};`}>
       <span class="post-card__art-label">{post.data.tags[0] ?? '笔记'}</span>
-      <span class="post-card__art-number">{String(index + 1).padStart(2, '0')}</span>
+      <span class="post-card__art-icon" aria-hidden="true"><Icon name={artIcon} size={17} /></span>
       <span class="post-card__art-mark" aria-hidden="true">✳</span>
     </div>
     <div class="post-card__body">
