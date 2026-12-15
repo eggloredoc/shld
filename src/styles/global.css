@@ -1017,7 +1017,7 @@ p {
    ========================================================= */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   align-items: start;
 }
@@ -1109,6 +1109,46 @@ p {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.76rem;
+}
+
+.gallery-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.gallery-pagination__button {
+  min-width: 54px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery-pagination__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.gallery-pagination__button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.gallery-pagination__status {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
 }
 
 /* =========================================================
@@ -1824,6 +1864,7 @@ p {
   }
 
   .resource-grid,
+  .gallery-grid,
   .gradient-grid,
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

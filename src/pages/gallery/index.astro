@@ -28,7 +28,7 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
             ))
           }
         </div>
-        <span class="gallery-count">共 {galleryItems.length} 张</span>
+        <span class="gallery-count" data-gallery-count>共 {galleryItems.length} 张</span>
       </div>
 
       <div class="gallery-grid" data-gallery-board>
@@ -67,6 +67,12 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
         }
       </div>
       <p class="empty-state" data-gallery-empty>这个分类下暂时没有图片。</p>
+
+      <nav class="gallery-pagination" data-gallery-pagination aria-label="图库分页">
+        <button class="gallery-pagination__button" type="button" data-gallery-prev aria-label="上一页" disabled>&lt;&lt;</button>
+        <span class="gallery-pagination__status" data-gallery-page>1 / 1</span>
+        <button class="gallery-pagination__button" type="button" data-gallery-next aria-label="下一页" disabled>&gt;&gt;</button>
+      </nav>
     </div>
   </section>
 
@@ -77,25 +83,65 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
       var cards = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-item]'));
       var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
       var empty = document.querySelector('[data-gallery-empty]');
+      var count = document.querySelector('[data-gallery-count]');
+      var prev = document.querySelector('[data-gallery-prev]');
+      var next = document.querySelector('[data-gallery-next]');
+      var pageLabel = document.querySelector('[data-gallery-page]');
       var active = '全部';
+      var page = 1;
+      var perPage = 9;
 
-      function apply() {
-        var visible = 0;
-        cards.forEach(function (card) {
-          var show = active === '全部' || card.getAttribute('data-category') === active;
-          card.style.display = show ? '' : 'none';
-          if (show) visible++;
+      function filteredCards() {
+        return cards.filter(function (card) {
+          return active === '全部' || card.getAttribute('data-category') === active;
         });
-        if (empty) empty.classList.toggle('is-visible', visible === 0);
+      }
+
+      function render() {
+        var filtered = filteredCards();
+        var pages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (page > pages) page = pages;
+        var start = (page - 1) * perPage;
+        var visible = filtered.slice(start, start + perPage);
+        cards.forEach(function (card) {
+          card.style.display = visible.indexOf(card) !== -1 ? '' : 'none';
+        });
+        if (empty) empty.classList.toggle('is-visible', filtered.length === 0);
+        if (count) count.textContent = '共 ' + filtered.length + ' 张';
+        if (pageLabel) pageLabel.textContent = page + ' / ' + pages;
+        if (prev) prev.disabled = page <= 1;
+        if (next) next.disabled = page >= pages;
       }
 
       buttons.forEach(function (button) {
         button.addEventListener('click', function () {
           active = button.getAttribute('data-filter') || '全部';
+          page = 1;
           buttons.forEach(function (item) { item.classList.toggle('is-active', item === button); });
-          apply();
+          render();
         });
       });
+
+      if (prev) {
+        prev.addEventListener('click', function () {
+          if (page > 1) {
+            page -= 1;
+            render();
+          }
+        });
+      }
+
+      if (next) {
+        next.addEventListener('click', function () {
+          var pages = Math.max(1, Math.ceil(filteredCards().length / perPage));
+          if (page < pages) {
+            page += 1;
+            render();
+          }
+        });
+      }
+
+      render();
     })();
   </script>
 </BaseLayout>
