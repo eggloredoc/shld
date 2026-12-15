@@ -33,11 +33,29 @@ const canonical = new URL(Astro.url.pathname, siteURL).toString();
     <meta property="og:url" content={canonical} />
     <script is:inline>
       (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.dataset.theme = theme;
-        } catch (error) {}
+        function scheduledTheme(date) {
+          var hour = date.getHours();
+          return hour >= 6 && hour < 19 ? 'light' : 'dark';
+        }
+
+        function readOverride() {
+          try {
+            var stored = JSON.parse(localStorage.getItem('themeOverride') || 'null');
+            if (
+              stored &&
+              (stored.theme === 'light' || stored.theme === 'dark') &&
+              typeof stored.until === 'number' &&
+              stored.until > Date.now()
+            ) {
+              return stored;
+            }
+            localStorage.removeItem('themeOverride');
+          } catch (error) {}
+          return null;
+        }
+
+        var override = readOverride();
+        document.documentElement.dataset.theme = override ? override.theme : scheduledTheme(new Date());
       })();
     </script>
     <title>{pageTitle}</title>
@@ -52,25 +70,101 @@ const canonical = new URL(Astro.url.pathname, siteURL).toString();
     <script is:inline>
       (function () {
         var root = document.documentElement;
+        var storageKey = 'themeOverride';
+        var toggleButtons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-toggle]'));
+        var boundaryTimer = null;
+
+        function scheduledTheme(date) {
+          var hour = date.getHours();
+          return hour >= 6 && hour < 19 ? 'light' : 'dark';
+        }
+
+        function nextBoundary(date) {
+          var next = new Date(date.getTime());
+          var hour = next.getHours();
+          if (hour >= 6 && hour < 19) {
+            next.setHours(19, 0, 0, 0);
+          } else if (hour >= 19) {
+            next.setDate(next.getDate() + 1);
+            next.setHours(6, 0, 0, 0);
+          } else {
+            next.setHours(6, 0, 0, 0);
+          }
+          return next.getTime();
+        }
+
+        function readOverride() {
+          try {
+            var stored = JSON.parse(localStorage.getItem(storageKey) || 'null');
+            if (
+              stored &&
+              (stored.theme === 'light' || stored.theme === 'dark') &&
+              typeof stored.until === 'number' &&
+              stored.until > Date.now()
+            ) {
+              return stored;
+            }
+            localStorage.removeItem(storageKey);
+          } catch (error) {}
+          return null;
+        }
+
+        function saveOverride(theme) {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify({ theme: theme, until: nextBoundary(new Date()) }));
+          } catch (error) {}
+        }
+
+        function clearOverride() {
+          try {
+            localStorage.removeItem(storageKey);
+          } catch (error) {}
+        }
+
         function applyTheme(theme) {
           root.dataset.theme = theme;
-          document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+          toggleButtons.forEach(function (button) {
             button.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
             button.setAttribute('title', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
           });
         }
 
-        applyTheme(root.dataset.theme || 'light');
+        function refreshTheme() {
+          var override = readOverride();
+          applyTheme(override ? override.theme : scheduledTheme(new Date()));
+        }
 
-        document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+        function scheduleBoundarySwitch() {
+          window.clearTimeout(boundaryTimer);
+          var delay = Math.max(1000, nextBoundary(new Date()) - Date.now() + 1000);
+          boundaryTimer = window.setTimeout(function () {
+            refreshTheme();
+            scheduleBoundarySwitch();
+          }, delay);
+        }
+
+        refreshTheme();
+
+        toggleButtons.forEach(function (button) {
           button.addEventListener('click', function () {
             var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-            try {
-              localStorage.setItem('theme', next);
-            } catch (error) {}
+            if (next === scheduledTheme(new Date())) {
+              clearOverride();
+            } else {
+              saveOverride(next);
+            }
             applyTheme(next);
           });
         });
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) {
+            refreshTheme();
+            scheduleBoundarySwitch();
+          }
+        });
+
+        scheduleBoundarySwitch();
 
         var header = document.querySelector('[data-site-header]');
         var menuButton = document.querySelector('[data-menu-toggle]');
