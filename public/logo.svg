@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="绘小筑">
+  <title>绘小筑</title>
+  <defs>
+    <linearGradient id="tile" x1="7" y1="4" x2="57" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8EC"/>
+      <stop offset="0.52" stop-color="#F0F2DF"/>
+      <stop offset="1" stop-color="#CCE2D8"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="17" y1="36" x2="48" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ED9A8D"/>
+      <stop offset="1" stop-color="#F8BBA1"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="23" y1="32" x2="42" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BBD7B2"/>
+      <stop offset="1" stop-color="#89AE94"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#tile)"/>
+  <circle cx="32" cy="36" r="20" fill="#FFFDF7" fill-opacity=".5"/>
+  <circle cx="47" cy="17" r="5" fill="#F6D88B"/>
+  <path d="M30.9 21.9c.55-.6 1.45-.6 2 0L46.4 35.3H17.6L30.9 21.9Z" fill="url(#wall)"/>
+  <rect x="21.5" y="33.5" width="21" height="16.5" rx="4.6" fill="url(#wall)"/>
+  <path d="M17.2 36.2 30.1 22.4c1.05-1.12 2.75-1.12 3.8 0L46.8 36.2" fill="none" stroke="url(#roof)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="40.5" r="2.3" fill="#F9E1A4"/>
+  <path d="M29.6 50v-6.2a2.4 2.4 0 0 1 4.8 0V50" fill="#FFF7EA"/>
+  <circle cx="15.6" cy="53.6" r="2.1" fill="#B9DCE8"/>
+  <circle cx="22" cy="56.5" r="1.9" fill="#F5C7A6"/>
+  <circle cx="48.2" cy="52.6" r="2.1" fill="#D7C6E8"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="16.5" fill="none" stroke="#B9CFC3" stroke-opacity=".55" stroke-width="1.5"/>
+</svg>

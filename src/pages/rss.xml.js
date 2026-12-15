@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { siteConfig } from '../config';
 
 function escapeXml(value) {
   return String(value)
@@ -33,9 +34,9 @@ export async function GET(context) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml('拾光集')}</title>
+    <title>${escapeXml(siteConfig.name)}</title>
     <link>${escapeXml(site.toString())}</link>
-    <description>${escapeXml('一个关于设计、技术与日常灵感的混合站。')}</description>
+    <description>${escapeXml(siteConfig.description)}</description>
     <language>zh-CN</language>
     <atom:link href="${escapeXml(new URL('/rss.xml', site).toString())}" rel="self" type="application/rss+xml" />
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>${items}

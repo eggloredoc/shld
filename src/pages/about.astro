@@ -8,7 +8,7 @@ import { siteConfig } from '../config';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 ---
-<BaseLayout title="关于" description="关于拾光集：一个记录文章、资源和灵感的个人混合站。">
+<BaseLayout title="关于" description={`关于${siteConfig.name}：一个记录文章、资源和灵感的个人混合站。`}>
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">About</p>

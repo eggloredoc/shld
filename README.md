@@ -1,4 +1,4 @@
-# 拾光集 · LUMEN
+# 绘小筑 · HUIXIAOZHU
 
 一个用 Astro 搭建的个人混合站：**文章 + 资源库 + 色彩库 + 记录线**。
 
@@ -59,9 +59,10 @@ src/
 - **加渐变**：在 `src/data/gradients.ts` 里加一组颜色。
 - **加记录**：在 `src/data/timeline.ts` 里加一条。
 - **更换主色调**：改 `src/styles/global.css` 里的 `--accent` 等变量。
+- **更换 Logo**：替换 `public/logo.svg`（页头、页脚）和 `public/favicon.svg`（浏览器标签页图标）。
 - **换品牌名**：改 `src/config.ts` 里的 `name` / `englishName` / `tagline`，以及首页 `hero-title` 的文案。
 
-> 当前站名“拾光集”、简介、邮箱和文章/资源都是样例，用来展示版式；上线前建议换成自己的内容。
+> 当前简介、邮箱和文章/资源都是样例，用来展示版式；上线前建议换成自己的内容。
 
 ## 部署到 Cloudflare
 
