@@ -57,8 +57,9 @@ src/
 - **站点标题、简介、导航、邮箱**：改 `src/config.ts`。
 - **写文章**：在 `src/content/posts/` 新建 `.md` 文件，参考现有文章的 frontmatter。
 - **文章排序**：按 `pubDate` 从新到旧排序；同一天发布多篇时，用带时间的 ISO 格式区分先后（例如 `2026-12-15T12:43:00+08:00`）。
-- **加图片**：把图片放进 `public/gallery/<分类目录>/`，在 `src/data/gallery.ts` 加入分类和条目；`thumb` 字段用于列表缩略图，点击卡片会打开 `src` 原图。
+- **加图片**：把图片放进 `public/gallery/<分类目录>/`，在 `src/data/gallery.ts` 加入分类和条目；`thumb` 字段用于列表缩略图和弹窗预览，`src` 是下载用的原图。
 - **图库分页**：每排 3 张、每页 9 张；修改 `src/pages/gallery/index.astro` 里的 `perPage` 可以调整每页数量。
+- **图库预览**：点击缩略图会在弹窗中查看大缩略图；弹窗底部“查看原图”会打开浏览器的保存对话框下载原图（不支持该 API 的浏览器会走普通下载）。
 - **加资源**：在 `src/data/resources.ts` 的数组里加一项，分类会自动出现在资源库筛选中。
 - **加渐变**：在 `src/data/gradients.ts` 里加一组颜色。
 - **加记录**：在 `src/data/timeline.ts` 里加一条。

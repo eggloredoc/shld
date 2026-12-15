@@ -35,12 +35,18 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
         {
           items.map((item, index) => (
             <figure class="gallery-card" data-gallery-item data-category={item.category}>
-              <a
+              <button
                 class="gallery-card__media"
-                href={item.src}
-                target="_blank"
-                rel="noopener"
-                aria-label={`查看 ${item.title} 原图`}
+                type="button"
+                data-gallery-open
+                data-image={item.thumb ?? item.src}
+                data-original={item.src}
+                data-title={item.title}
+                data-description={item.description}
+                data-category={item.category}
+                data-date={formatShortDate(new Date(item.date))}
+                data-alt={item.alt}
+                aria-label={`放大查看 ${item.title}`}
               >
                 <img
                   src={item.thumb ?? item.src}
@@ -50,7 +56,7 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
-              </a>
+              </button>
               <figcaption class="gallery-card__body">
                 <div class="gallery-card__meta">
                   <span class="tag">{item.category}</span>
@@ -58,9 +64,6 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a class="gallery-card__link" href={item.src} target="_blank" rel="noopener">
-                  查看原图 <Icon name="external" size={14} />
-                </a>
               </figcaption>
             </figure>
           ))
@@ -75,6 +78,28 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
       </nav>
     </div>
   </section>
+
+  <dialog class="gallery-modal" data-gallery-modal aria-labelledby="gallery-modal-title">
+    <div class="gallery-modal__panel">
+      <button class="gallery-modal__close" type="button" data-gallery-close aria-label="关闭图片预览">&times;</button>
+      <figure class="gallery-modal__figure">
+        <div class="gallery-modal__media">
+          <img class="gallery-modal__image" data-gallery-modal-image alt="" decoding="async" />
+        </div>
+        <figcaption class="gallery-modal__body">
+          <div class="gallery-modal__meta">
+            <span class="tag" data-gallery-modal-category></span>
+            <time data-gallery-modal-date></time>
+          </div>
+          <h2 id="gallery-modal-title" data-gallery-modal-title></h2>
+          <p data-gallery-modal-description></p>
+          <a class="gallery-modal__download" data-gallery-modal-download href="#" download>
+            查看原图 <Icon name="download" size={14} />
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
 
   <script>
     (function () {
@@ -142,6 +167,104 @@ const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
       }
 
       render();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var dialog = document.querySelector('[data-gallery-modal]');
+      if (!dialog) return;
+      var image = dialog.querySelector('[data-gallery-modal-image]');
+      var title = dialog.querySelector('[data-gallery-modal-title]');
+      var description = dialog.querySelector('[data-gallery-modal-description]');
+      var category = dialog.querySelector('[data-gallery-modal-category]');
+      var date = dialog.querySelector('[data-gallery-modal-date]');
+      var download = dialog.querySelector('[data-gallery-modal-download]');
+      var closeButton = dialog.querySelector('[data-gallery-close]');
+      var lastTrigger = null;
+      var previousOverflow = '';
+
+      function openModal(trigger) {
+        lastTrigger = trigger;
+        var original = trigger.getAttribute('data-original') || '';
+        if (image) {
+          image.src = trigger.getAttribute('data-image') || original;
+          image.alt = trigger.getAttribute('data-alt') || '';
+        }
+        if (title) title.textContent = trigger.getAttribute('data-title') || '';
+        if (description) description.textContent = trigger.getAttribute('data-description') || '';
+        if (category) category.textContent = trigger.getAttribute('data-category') || '';
+        if (date) date.textContent = trigger.getAttribute('data-date') || '';
+        if (download) {
+          download.href = original;
+          download.setAttribute('download', original.split('/').pop() || 'image');
+        }
+        previousOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      }
+
+      function closeModal() {
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      }
+
+      dialog.addEventListener('close', function () {
+        document.documentElement.style.overflow = previousOverflow;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      });
+
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) closeModal();
+      });
+
+      document.addEventListener('click', function (event) {
+        var trigger = event.target instanceof Element ? event.target.closest('[data-gallery-open]') : null;
+        if (trigger) openModal(trigger);
+      });
+
+      if (download) {
+        download.addEventListener('click', function (event) {
+          if (typeof window.showSaveFilePicker !== 'function') return;
+          event.preventDefault();
+          var filename = download.getAttribute('download') || 'image';
+          var url = download.getAttribute('href') || '';
+          if (!url || url === '#') return;
+          window.showSaveFilePicker({ suggestedName: filename })
+            .then(function (handle) {
+              return fetch(url)
+                .then(function (response) {
+                  if (!response.ok) throw new Error('Download failed');
+                  return response.blob();
+                })
+                .then(function (blob) {
+                  return handle.createWritable().then(function (writable) {
+                    return writable.write(blob).then(function () {
+                      return writable.close();
+                    });
+                  });
+                });
+            })
+            .catch(function (error) {
+              if (error && error.name === 'AbortError') return;
+              var link = document.createElement('a');
+              link.href = url;
+              link.download = filename;
+              document.body.appendChild(link);
+              link.click();
+              link.remove();
+            });
+        });
+      }
+
+      if (closeButton) closeButton.addEventListener('click', closeModal);
     })();
   </script>
 </BaseLayout>
