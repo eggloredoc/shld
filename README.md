@@ -71,14 +71,13 @@ src/
 
 ## 部署到腾讯云轻量服务器
 
-**当前线上地址：<https://www.huixiaiozhu.com/>**（`http://huixiaiozhu.com/`、`http://www.huixiaiozhu.com/` 和 `https://huixiaiozhu.com/` 都会 301 到 www）
+**当前线上地址：<https://www.chahuaji.com/>**
 
-站点运行在腾讯云香港轻量应用服务器（Debian 13）上，由 Nginx 1.26 提供静态文件，Certbot 负责 Let's Encrypt 证书申请和自动续期。域名使用腾讯云 DNS，`@` 和 `www` 的 A 记录指向服务器 IP。
+站点运行在腾讯云香港轻量应用服务器（Debian 13）上，由 Nginx 1.26 提供静态文件。`www.chahuaji.com` 是主域名；`chahuaji.com` 会 301 到 www。旧域名 `huixiaiozhu.com` 和 `www.huixiaiozhu.com` 已不再使用。
 
-- 站点目录：`/var/www/huixiaiozhu`
-- Nginx 配置：服务器上的 `/etc/nginx/sites-available/huixiaiozhu`，仓库副本在 `deploy/nginx/huixiaiozhu.conf`
-- 证书目录：`/etc/letsencrypt/live/huixiaiozhu.com/`
-- 自动续期：由 `certbot.timer` 负责，可用 `certbot renew --dry-run` 检查
+- 站点目录：`/var/www/chahuaji`
+- Nginx 配置：服务器上的 `/etc/nginx/sites-available/chahuaji`，仓库副本在 `deploy/nginx/chahuaji.conf`
+- 主站证书：`/etc/nginx/ssl/chahuaji.com/fullchain.pem` 和 `privkey.pem`（TrustAsia，有效期至 2027-03-15；到期前在腾讯云 SSL 控制台重新申请并替换）
 
 ### 更新线上
 
@@ -88,7 +87,7 @@ src/
 npm run build
 tar -czf dist-deploy.tar.gz -C dist .
 scp -i <SSH私钥路径> dist-deploy.tar.gz root@<服务器IP>:/tmp/dist-deploy.tar.gz
-ssh -i <SSH私钥路径> root@<服务器IP> "rm -rf /var/www/huixiaiozhu/*; tar -xzf /tmp/dist-deploy.tar.gz -C /var/www/huixiaiozhu"
+ssh -i <SSH私钥路径> root@<服务器IP> "rm -rf /var/www/chahuaji/*; tar -xzf /tmp/dist-deploy.tar.gz -C /var/www/chahuaji"
 ```
 
 ### 历史托管
