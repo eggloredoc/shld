@@ -80,12 +80,12 @@ npm run deploy       # wrangler pages deploy dist --project-name=shld-blog
 
 ### 想实现 push 自动部署
 
-目前 GitHub 仓库连接的是 Worker 项目，不是 Pages 项目。如果希望以后 push 后自动更新 `shld-blog.pages.dev`：
+当前的 `shld-blog` 是本地直接上传（Direct Upload）创建的 Pages 项目，Cloudflare 不支持再把它改成 Git 自动构建项目。如果希望以后 push 后自动更新 Pages：
 
-1. Cloudflare Dashboard → **Workers & Pages** → **Pages** → `shld-blog`；
-2. 在 **Settings → Builds & deployments** 里连接这个 GitHub 仓库；
-3. Build command 填 `npm run build`，Build output directory 填 `dist`，Node 版本用 `.node-version`（24）；
-4. 之后 push 到 `main` 就会自动重新部署 Pages。
+1. 在 Cloudflare Dashboard → **Workers & Pages** → **Create application**，走 **Pages → Connect to Git / 页面底部 Continue to Pages** 的 Git 流程；
+2. 选择这个 GitHub 仓库（可以建一个新项目名，例如 `shld-git`）；
+3. Build command 填 `npm run build`，Build output directory 填 `dist`，Node 版本用仓库里的 `.node-version`（24）；
+4. 部署后，push 到 `main` 就会自动重新部署这个新 Pages 项目。也可以改用 GitHub Actions + Wrangler 部署当前项目。
 
 Dashboard 里已创建的 Worker 项目（`shld`，`shld.aoliao9599.workers.dev`）在国内不可访问，可以保留也可以删除。
 
