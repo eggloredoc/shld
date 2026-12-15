@@ -62,40 +62,43 @@ src/
 
 > 当前站名“拾光集”、简介、邮箱和文章/资源都是样例，用来展示版式；上线前建议换成自己的内容。
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare
 
-这是当前选定的主方案：免费、静态站点直接从 Git 自动构建，默认地址是 `https://<项目名>.pages.dev`，以后可以再绑自己的域名。
+Cloudflare 当前新项目的 Git 流程默认创建的是 **Workers**（Workers Static Assets），不再是旧版 Pages 的“Framework preset / Build output directory”界面。本仓库已经包含 `wrangler.jsonc`，把 `dist/` 声明为静态资源目录，所以按当前 Dashboard 页面直接部署即可。Workers Builds 默认使用 Node.js 24，满足 Astro 7 的 Node ≥ 22.23.4 要求。
 
-### 方式一：连接 Git（推荐）
+### 方式一：Git 集成（推荐）
 
-1. 把本项目推送到一个 GitHub（或 GitLab）仓库；
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**；
-3. 选择仓库，构建配置填：
-   - Framework preset：`Astro`
+1. 把本项目推送到 GitHub 仓库；
+2. Cloudflare Dashboard → **Workers & Pages** → **Create application**，选择 GitHub 仓库（如 `shld`）；
+3. 在 “Set up your application” 页面保持以下配置：
+   - Project name：`shld`
    - Build command：`npm run build`
-   - Build output directory：`dist`
-   - 环境变量：`NODE_VERSION` = `24`（Astro 7 要求 Node ≥ 22.23.4）
-4. 保存并部署，完成后会得到 `https://<项目名>.pages.dev` 地址；
+   - Deploy command：`npx wrangler deploy`
+   - Preview command：`npx wrangler preview`
+   - Enable Preview builds 可以按需关闭
+4. 点击 **Deploy**；完成后地址通常是 `https://shld.<你的 workers 子域>.workers.dev`；
 5. 把实际地址填回 `astro.config.mjs` 的 `site` 和 `src/config.ts` 的 `url`，便于 RSS / Sitemap / canonical 使用。
 
-### 方式二：直接上传构建结果
+> 如果 Dashboard 把你带到旧版 Pages 流程：页面底部通常有 **Continue to Pages / Get started** 链接；选择 **Import an existing Git repository**，然后填 Build command = `npm run build`、Build output directory = `dist`。同一个仓库两种方式都能用。
+
+### 方式二：本地直接部署（可选）
 
 ```bash
-npm run build
 npx wrangler login
-npx wrangler pages deploy dist --project-name=shiguang-blog
+npm run build
+npm run deploy
 ```
 
-首次登录会打开浏览器授权；之后每次在本地重新构建、再执行 `wrangler pages deploy` 即可。
+`npx wrangler login` 会在浏览器里打开 Cloudflare 授权；之后 `npm run deploy` 会读取 `wrangler.jsonc`，把 `dist/` 作为静态资源部署到 `shld`。
 
-## 关于 Cloudflare Pages 和 GitHub Pages
+## 关于 Cloudflare 和 GitHub Pages
 
-两个平台都能部署同一份 `dist/`：
+两种托管都能用同一份 `dist/`：
 
-- **Cloudflare Pages**：默认推荐。通常国内访问和全球边缘节点表现更好一些，带宽限制也更宽松，适合做主页和资源导航；
+- **Cloudflare（Workers Static Assets / Pages）**：当前主方案，通常国内访问和全球边缘节点表现更好一些，带宽限制也更宽松；
 - **GitHub Pages**：配置同样简单，但走 GitHub Pages 的线路，国内访问速度和稳定性波动相对大一些。
 
-如果之后想验证哪边在你的线路下更快，可以把同一份构建结果再部署一份到 GitHub Pages，对比 `*.pages.dev` 和 `*.github.io` 的打开速度。两个平台都支持之后绑定自定义域名。
+如果之后想验证哪边在你的线路下更快，可以把同一份构建结果再部署一份到 GitHub Pages，对比 `*.workers.dev` / `*.pages.dev` 和 `*.github.io` 的打开速度。
 
 ## 说明
 
