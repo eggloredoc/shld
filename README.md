@@ -1,6 +1,6 @@
 # 绘小筑 · HUIXIAOZHU
 
-一个用 Astro 搭建的个人混合站：**文章 + 资源库 + 色彩库 + 记录线**。
+一个用 Astro 搭建的个人混合站：**文章 + 图库 + 资源库 + 色彩库 + 记录线**。
 
 视觉和信息架构参考了「设计资源 + 个人主页」类站点的布局方式，但品牌、配色、组件和样例内容都是重新做的，没有复制参考站的图片、文案或源码。
 
@@ -31,6 +31,7 @@ src/
 ├─ content.config.ts         Markdown 文章集合与 frontmatter 校验
 ├─ content/posts/            文章（Markdown）
 ├─ data/
+│  ├─ gallery.ts             图库分类与图片条目
 │  ├─ resources.ts           资源库条目
 │  ├─ gradients.ts           渐变色彩库
 │  └─ timeline.ts            记录线条目
@@ -39,6 +40,7 @@ src/
 ├─ pages/
 │  ├─ index.astro            首页
 │  ├─ blog/                  文章列表与详情
+│  ├─ gallery/               图库（分类筛选）
 │  ├─ library/               资源库（分类 + 搜索）
 │  ├─ colors/                渐变色彩库（一键复制 CSS）
 │  ├─ timeline.astro         记录线
@@ -55,6 +57,7 @@ src/
 - **站点标题、简介、导航、邮箱**：改 `src/config.ts`。
 - **写文章**：在 `src/content/posts/` 新建 `.md` 文件，参考现有文章的 frontmatter。
 - **文章排序**：按 `pubDate` 从新到旧排序；同一天发布多篇时，用带时间的 ISO 格式区分先后（例如 `2026-12-15T12:43:00+08:00`）。
+- **加图片**：把图片放进 `public/gallery/<分类目录>/`，在 `src/data/gallery.ts` 加入分类和条目；`thumb` 字段用于列表缩略图，点击卡片会打开 `src` 原图。
 - **加资源**：在 `src/data/resources.ts` 的数组里加一项，分类会自动出现在资源库筛选中。
 - **加渐变**：在 `src/data/gradients.ts` 里加一组颜色。
 - **加记录**：在 `src/data/timeline.ts` 里加一条。

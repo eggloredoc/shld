@@ -1013,6 +1013,105 @@ p {
 }
 
 /* =========================================================
+   gallery
+   ========================================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-card__media {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.gallery-card__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s ease;
+}
+
+.gallery-card:hover .gallery-card__media img {
+  transform: scale(1.015);
+}
+
+.gallery-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px 20px 20px;
+}
+
+.gallery-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.gallery-card__body h3 {
+  margin: 0;
+  font-size: 1.14rem;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
+.gallery-card__body p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.gallery-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.gallery-card__link:hover {
+  color: var(--accent);
+}
+
+.gallery-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* =========================================================
    gradient cards
    ========================================================= */
 .gradient-card {
@@ -1826,6 +1925,7 @@ p {
   .card-grid,
   .resource-grid,
   .gradient-grid,
+  .gallery-grid,
   .entry-grid {
     grid-template-columns: 1fr;
   }
@@ -1875,6 +1975,10 @@ p {
 
   .search-field {
     width: 100%;
+    margin-left: 0;
+  }
+
+  .gallery-count {
     margin-left: 0;
   }
 

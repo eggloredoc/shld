@@ -9,6 +9,7 @@ export const siteConfig = {
   nav: [
     { label: '首页', href: '/' },
     { label: '文章', href: '/blog/' },
+    { label: '图库', href: '/gallery/' },
     { label: '资源库', href: '/library/' },
     { label: '色彩', href: '/colors/' },
     { label: '记录线', href: '/timeline/' },

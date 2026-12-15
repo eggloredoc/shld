@@ -12,7 +12,7 @@ function escapeXml(value) {
 export async function GET(context) {
   const site = context.site ?? new URL('https://example.pages.dev');
   const posts = await getCollection('posts', ({ data }) => !data.draft);
-  const staticPaths = ['/', '/blog/', '/library/', '/colors/', '/timeline/', '/about/'];
+  const staticPaths = ['/', '/blog/', '/gallery/', '/library/', '/colors/', '/timeline/', '/about/'];
 
   const urls = [
     ...staticPaths.map((path) => `<url><loc>${escapeXml(new URL(path, site).toString())}</loc></url>`),

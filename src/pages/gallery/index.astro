@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { galleryCategories, galleryItems } from '../../data/gallery';
+import { formatShortDate } from '../../utils/format';
+
+const categories = ['全部', ...galleryCategories];
+const items = [...galleryItems].sort((a, b) => b.date.localeCompare(a.date));
+---
+<BaseLayout title="图库" description="绘小筑的图库：练习、草稿和画下来的小东西。">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Gallery</p>
+      <h1 class="page-title">图库</h1>
+      <p class="page-lede">练习、草稿和画下来的小东西，都放在这里。慢慢画，也慢慢收。</p>
+    </div>
+  </section>
+
+  <section class="section--flush-top" style="padding-bottom: 72px;">
+    <div class="container">
+      <div class="filter-bar" data-gallery-filter-bar>
+        <div class="chip-group">
+          {
+            categories.map((category, index) => (
+              <button class:list={['chip', { 'is-active': index === 0 }]} type="button" data-filter={category}>
+                {category}
+              </button>
+            ))
+          }
+        </div>
+        <span class="gallery-count">共 {galleryItems.length} 张</span>
+      </div>
+
+      <div class="gallery-grid" data-gallery-board>
+        {
+          items.map((item, index) => (
+            <figure class="gallery-card" data-gallery-item data-category={item.category}>
+              <a
+                class="gallery-card__media"
+                href={item.src}
+                target="_blank"
+                rel="noopener"
+                aria-label={`查看 ${item.title} 原图`}
+              >
+                <img
+                  src={item.thumb ?? item.src}
+                  width={item.width}
+                  height={item.height}
+                  alt={item.alt}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </a>
+              <figcaption class="gallery-card__body">
+                <div class="gallery-card__meta">
+                  <span class="tag">{item.category}</span>
+                  <time datetime={item.date}>{formatShortDate(new Date(item.date))}</time>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <a class="gallery-card__link" href={item.src} target="_blank" rel="noopener">
+                  查看原图 <Icon name="external" size={14} />
+                </a>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="empty-state" data-gallery-empty>这个分类下暂时没有图片。</p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var bar = document.querySelector('[data-gallery-filter-bar]');
+      if (!bar) return;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-item]'));
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+      var empty = document.querySelector('[data-gallery-empty]');
+      var active = '全部';
+
+      function apply() {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var show = active === '全部' || card.getAttribute('data-category') === active;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle('is-visible', visible === 0);
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          active = button.getAttribute('data-filter') || '全部';
+          buttons.forEach(function (item) { item.classList.toggle('is-active', item === button); });
+          apply();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
