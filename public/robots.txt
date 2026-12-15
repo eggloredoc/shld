@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://shld-blog.pages.dev/sitemap.xml

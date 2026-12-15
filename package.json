@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler pages deploy dist --project-name=shld-blog",
+    "deploy:worker": "wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
