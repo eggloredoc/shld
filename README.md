@@ -54,6 +54,7 @@ src/
 
 - **站点标题、简介、导航、邮箱**：改 `src/config.ts`。
 - **写文章**：在 `src/content/posts/` 新建 `.md` 文件，参考现有文章的 frontmatter。
+- **文章排序**：按 `pubDate` 从新到旧排序；同一天发布多篇时，用带时间的 ISO 格式区分先后（例如 `2026-12-15T12:43:00+08:00`）。
 - **加资源**：在 `src/data/resources.ts` 的数组里加一项，分类会自动出现在资源库筛选中。
 - **加渐变**：在 `src/data/gradients.ts` 里加一组颜色。
 - **加记录**：在 `src/data/timeline.ts` 里加一条。

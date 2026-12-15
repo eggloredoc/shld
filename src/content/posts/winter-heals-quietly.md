@@ -1,7 +1,7 @@
 ---
 title: '冬天的治愈，藏在很轻的地方'
 description: '它不吵，也不急着安慰谁，只是把世界的声音调低一点。'
-pubDate: 2026-12-15
+pubDate: 2026-12-15T12:43:00+08:00
 tags: ['冬天', '散文', '日常']
 accent: '#5f7cff'
 featured: false
